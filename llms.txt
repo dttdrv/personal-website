@@ -25,8 +25,8 @@ Misul is an independent AI research lab founded by Deyan Todorov. It designs neu
 
 ## Independent Projects
 
+- [Mullion](https://github.com/dttdrv/mullion): Direct3D 10, 11 and 12 on Metal, for Windows games on Apple silicon Macs through Wine. Free and open source, built on DXMT. Pre-release.
 - [Epigenesis](https://github.com/dttdrv/epigenesis): Universal DNA translation compiler targeting Development Module IR, with experimental consumers for neural mechanisms and developmental construction. A validated natural-genome-to-brain model remains an open research objective. Apache-2.0.
-- [PhoneCode](https://dttdrv.xyz/phonecode.html): Native Android coding agent that edits local workspaces and talks to chosen model providers from the device, with no proxy and no telemetry.
 - [optiSYS](https://dttdrv.xyz/optisys.html): Native Windows system optimizer tuning system responsiveness, network stack buffers, and process scheduling without bloat.
 - [dzipobel.wiki](https://dzipobel.wiki): Digital literature and grammar educational repository for Bulgarian state high school examinations.
 - [SchoolMap](https://schoolmap.pages.dev): Interactive classroom mapping application for geographic curriculum visualization.
@@ -44,6 +44,8 @@ Contributor to Khronos MoltenVK, the Vulkan implementation on Apple platforms. P
 - [#2790 Non-indexed indirect](https://github.com/KhronosGroup/MoltenVK/pull/2790): merged
 - [#2788 Indexed indirect](https://github.com/KhronosGroup/MoltenVK/pull/2788): merged
 - [#2776 Sampler min/max](https://github.com/KhronosGroup/MoltenVK/pull/2776): merged
+- [SPIRV-Cross #2663 MSL ray tracing pipelines](https://github.com/KhronosGroup/SPIRV-Cross/pull/2663): in review
+- [SPIRV-Cross #2686 MSL mesh and task shader fixes](https://github.com/KhronosGroup/SPIRV-Cross/pull/2686): merged
 
 ## Detailed LLM Context
 

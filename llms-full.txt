@@ -78,20 +78,15 @@ Misul is an independent AI research lab in Sofia, Bulgaria. The lab builds machi
 - **Experimental consumers**: A neural-fate example that reproduces the published Pax6/Olig2/Nkx2.2 models of Balaskas et al. 2012 and Panovska-Griffiths et al. 2013 from an artificial 512-base parameter recipe; a local neural construction example; coding-consequence and DNA-binding examples.
 - **Not claimed**: A validated natural-genome-to-brain model remains an open research objective. The measured reporter and binding predictors failed their scientific acceptance criteria; those results are preserved.
 
-### 3.1 PhoneCode
-- **Platform**: Android (Native), Android 8.0+ arm64.
-- **Function**: On-device coding agent that edits local workspaces and git repositories on the phone. It talks to chosen model providers (OpenAI, Anthropic, OpenRouter, Google, xAI, DeepSeek, Mistral, or a custom endpoint) from the device, with no intermediary proxy, no telemetry, and no account requirement.
-- **Product page**: `https://dttdrv.xyz/phonecode.html`
-
-### 3.2 optiSYS
+### 3.1 optiSYS
 - **Platform**: Windows (Native x64/ARM64).
 - **Function**: High-performance system optimizer and latency tuner. Reconfigures Windows scheduler heuristics, TCP/IP stack parameters, and memory page compression without background bloat or analytics telemetry.
 
-### 3.3 dzipobel.wiki
+### 3.2 dzipobel.wiki
 - **Platform**: Web (High-speed static knowledge graph).
 - **Function**: Curated literature and Bulgarian grammar repository for high-school students preparing for the state matriculation exams (DZI).
 
-### 3.4 SchoolMap
+### 3.3 SchoolMap
 - **Platform**: Web (Cloudflare Pages).
 - **Function**: Fast interactive classroom projection mapping software built for dynamic geographic education.
 

@@ -1,99 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="optiSYS — Native Windows system optimizer by Deyan Todorov. Keeps your PC responsive and connection stable quietly in the background.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>optiSYS — Deyan Todorov</title>
+  <meta name="description" content="optiSYS — Windows latency and system responsiveness utility by Deyan Todorov.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="optiSYS — Deyan Todorov">
+  <meta property="og:description" content="Windows latency and system responsiveness utility.">
+  <meta property="og:image" content="https://dttdrv.xyz/pictures/preview.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <!-- Preload critical fonts & icon -->
-  <link rel="preload" href="fonts/inter-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=1ecf6b03f3">
-  <link rel="stylesheet" href="home/home.css?v=1ecf6b03f3">
-  <link rel="modulepreload" href="home/main.js?v=1ecf6b03f3">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "optiSYS",
-    "operatingSystem": "Windows 10, Windows 11",
-    "applicationCategory": "UtilitiesApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "Deyan Todorov",
-      "url": "https://dttdrv.xyz"
-    },
-    "description": "Native Windows system optimizer that tunes system responsiveness, network latency, and background scheduling without bloat or telemetry."
-  }
-  </script>
-
+  <link rel="stylesheet" href="fonts.css?v=6abe9ecbe3">
+  <link rel="stylesheet" href="home/home.css?v=6abe9ecbe3">
 </head>
-
 <body>
-  <header class="top">
-    <a class="mark" href="index.html">Deyan Todorov</a>
-    <nav aria-label="Sections">
-      <a href="#what">What it does</a>
-      <a href="#get">Get it</a>
-    </nav>
-    <a class="button" href="https://github.com/dttdrv/optiSYS/releases/latest" target="_blank" rel="noopener" data-release="dttdrv/optiSYS" data-asset=".exe">Download for Windows</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="link" href="index.html">← Deyan Todorov</a>
+      <nav class="topbar__nav" aria-label="Primary">
+        <a href="https://github.com/dttdrv/optiSYS" target="_blank" rel="noopener">Source</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="top">
-      <div class="title">
-        <h1 class="name"><span class="line"><span>optiSYS</span></span></h1>
-        <p class="hero-line">Keeps your PC responsive and your connection steady in the background.</p>
-      </div>
-      <figure class="cover">
-        <div class="print" data-shader="halftone" data-pitch="8" data-fit="contain"><img src="pictures/optisys-memory.png" width="652" height="480" alt="The optiSYS memory panel showing 68 percent of memory in use and how much it has freed" fetchpriority="high"></div>
-      </figure>
-    </section>
-
-    <section class="ledger" id="what">
-      <div class="group" data-reveal>
-        <h2>What it does</h2>
-        <ul>
-          <li><b>Memory</b><span>It frees cached memory when RAM gets tight, so the machine stays usable under load.</span></li>
-          <li><b>Battery</b><span>It polls less when you are unplugged and leaves your Windows power settings alone.</span></li>
-          <li><b>Wi-Fi</b><span>It stops background Wi-Fi scanning while you are connected, which keeps latency steady.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="lineup" id="get">
-      <div class="head" data-reveal>
-        <h2>Get optiSYS</h2>
-        <div class="copy">
-          <p class="lead" data-release="dttdrv/optiSYS" data-version="Version {version} · Windows 10 (1809+) or 11 · Free &amp; open source">Windows 10 (1809+) or 11 · Free &amp; open source</p>
-          <ul class="links">
-            <li><a href="https://github.com/dttdrv/optiSYS/releases/latest" target="_blank" rel="noopener" data-release="dttdrv/optiSYS" data-asset=".exe">Download for Windows</a></li>
-            <li><a href="https://github.com/dttdrv/optiSYS" target="_blank" rel="noopener">Source code</a></li>
-          </ul>
+  <main id="main" class="wrap">
+    <section class="hero hero--split" aria-labelledby="hero-h">
+      <div>
+        <h1 id="hero-h">optiSYS</h1>
+        <p class="hero__ver">Windows 10 / 11 · Open source</p>
+        <p class="hero__lead">Windows latency and system responsiveness utility. No bloat, no telemetry.</p>
+        <div class="hero__actions">
+          <a class="btn" href="https://github.com/dttdrv/optiSYS/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
+          <a class="btn btn--ghost" href="https://github.com/dttdrv/optiSYS" target="_blank" rel="noopener">View source</a>
         </div>
       </div>
+
+      <div class="frame">
+        <img src="pictures/optisys-memory.png" width="652" height="480" alt="optiSYS memory panel" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="sec" id="what" aria-labelledby="what-h">
+      <div class="sec__head">
+        <h2 id="what-h">What it does</h2>
+      </div>
+      <ul class="spec">
+        <li>
+          <span class="spec__name">Memory</span>
+          <span class="spec__desc">Frees cached standby memory under load so the machine stays responsive.</span>
+        </li>
+        <li>
+          <span class="spec__name">Battery</span>
+          <span class="spec__desc">Reduces polling when unplugged without touching Windows power plans.</span>
+        </li>
+        <li>
+          <span class="spec__name">Wi-Fi</span>
+          <span class="spec__desc">Stops background Wi-Fi scanning while connected to keep latency steady.</span>
+        </li>
+      </ul>
     </section>
   </main>
 
-  <footer class="close" id="contact">
-    <p class="ask">Questions, bugs or ideas for optiSYS? Write to me.</p>
-    <a class="email" href="mailto:deyan@misul.org">deyan@misul.org</a>
-    <div class="corners">
-      <a href="index.html">Deyan Todorov</a>
-      <span><a href="https://github.com/dttdrv" target="_blank" rel="noopener">GitHub</a> <a href="https://x.com/dttdrv" target="_blank" rel="noopener">X</a> <a href="https://misul.org" target="_blank" rel="noopener">Misul</a></span>
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <span>Deyan Todorov</span>
+      <ul class="foot__links">
+        <li><a class="link" href="index.html">Home</a></li>
+        <li><a class="link" href="https://github.com/dttdrv/optiSYS" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="link" href="mailto:deyan.todorov21@gmail.com">deyan.todorov21@gmail.com</a></li>
+      </ul>
     </div>
   </footer>
-
-  <script type="module" src="home/main.js?v=1ecf6b03f3"></script>
 </body>
-
 </html>

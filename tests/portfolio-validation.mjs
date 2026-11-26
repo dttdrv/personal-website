@@ -18,7 +18,7 @@ for (const lang of ['en', 'bg']) {
 }
 // the markup is the English source for crawlers and no-script readers, so it must not drift from the strings
 const inline = [...indexHtml.matchAll(/data-i18n="([^"]+)">([^<]*)</g)];
-assert.ok(inline.length > 20, 'index.html must carry its text inline');
+assert.ok(new Set(inline.map(m => m[1])).size === Object.keys(STRINGS.en).length, 'every string is on the page, and the page uses no string that is missing');
 for (const [, key, text] of inline) {
   assert.equal(text.replaceAll('&amp;', '&'), STRINGS.en[key], `index.html text for "${key}" must match STRINGS.en`);
 }
@@ -36,7 +36,6 @@ assert.ok(llmsContent.includes('github.com/MisulOrg'), 'llms.txt must use the Mi
 assert.ok(llmsContent.includes('native Metal'), 'llms.txt must describe current Laplace Metal compilation');
 assert.ok(!llmsContent.includes('LaplaceKV'), 'llms.txt must not present retired LaplaceKV as current');
 assert.ok(!llmsContent.includes('23.3x'), 'llms.txt must not cite retired LaplaceKV compression figures');
-assert.ok(!llmsContent.includes('without cloud dependencies'), 'llms.txt must not claim PhoneCode has no cloud model path');
 assert.ok(llmsContent.includes('Khronos MoltenVK'), 'llms.txt must name Khronos MoltenVK');
 assert.ok(llmsContent.includes('Vulkan ray tracing'), 'llms.txt must state the MoltenVK Vulkan ray tracing port');
 assert.ok(llmsContent.includes('macOS'), 'llms.txt must mention macOS for the MoltenVK ray tracing port');
@@ -66,7 +65,7 @@ assert.ok(llmsFullContent.includes('Interlace'), 'llms-full.txt must describe In
 assert.ok(llmsFullContent.includes('MoltenVK'), 'llms-full.txt must describe MoltenVK');
 assert.ok(llmsFullContent.includes('Vulkan ray tracing'), 'llms-full.txt must describe the Vulkan ray tracing port');
 assert.ok(llmsFullContent.includes('#2771'), 'llms-full.txt must lead MoltenVK with pull request 2771');
-assert.ok(llmsFullContent.includes('PhoneCode'), 'llms-full.txt must describe PhoneCode');
+assert.ok(!/phonecode/i.test(llmsContent + llmsFullContent + indexHtml), 'PhoneCode is retired and must not be mentioned');
 assert.ok(!llmsFullContent.includes('Misul Agent'), 'llms-full.txt must not mention Misul Agent');
 assert.ok(!llmsFullContent.includes('MisulOrg/Terminal'), 'llms-full.txt must not mention the Terminal agent repo');
 console.log('✔ LLM documentation files validation passed.');
@@ -81,7 +80,7 @@ const sitemapPath = path.join(ROOT, 'sitemap.xml');
 assert.ok(fs.existsSync(sitemapPath), 'sitemap.xml must exist');
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 assert.ok(sitemapContent.includes('<loc>https://dttdrv.xyz/</loc>'), 'sitemap.xml must include root');
-assert.ok(sitemapContent.includes('<loc>https://dttdrv.xyz/phonecode.html</loc>'), 'sitemap.xml must include phonecode.html');
+assert.ok(!/phonecode/i.test(sitemapContent), 'sitemap.xml must not list retired PhoneCode pages');
 console.log('✔ SEO & discoverability files validation passed.');
 
 // 4. Validate index.html Schema.org JSON-LD and Markup
@@ -95,60 +94,38 @@ assert.ok(graphTypes.some(t => t.includes('Person')), 'JSON-LD must define Perso
 assert.ok(graphTypes.some(t => t.includes('ResearchOrganization')), 'JSON-LD must define ResearchOrganization');
 assert.ok(graphTypes.some(t => t.includes('ItemList')), 'JSON-LD must define ItemList');
 
-for (const id of ['epigenesis', 'work', 'research', 'projects', 'opensource', 'contact']) {
-  assert.match(indexHtml, new RegExp(`id="${id}"`), `index.html must have the ${id} section`);
+for (const id of ['essay', 'work', 'contact', 'epigenesis', 'interlace', 'monodratic', 'laplace', 'mullion', 'khronos', 'sholo', 'optisys']) {
+  assert.match(indexHtml, new RegExp(`id="${id}"`), `index.html must have the ${id} part`);
 }
 // browsers keep the code for hours, so every stylesheet and script URL carries the current stamp
 assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'scripts/stamp.mjs'), '--check']).status, 0, 'asset URLs must carry the current stamp: run node scripts/stamp.mjs');
-
-// every found picture on the page is credited with its source, and the shader code keeps its licence
-const credits = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/credits.json'), 'utf8'));
-for (const [, file] of indexHtml.matchAll(/src="(assets\/[^"]+)"/g)) {
-  const credit = credits.find(c => c.file === file);
-  assert.ok(credit && indexHtml.includes(credit.page), `${file} must be credited with its source page`);
-}
-assert.ok(fs.existsSync(path.join(ROOT, 'home/vendor/paper-0.0.81/LICENSE')), 'vendored Paper Shaders must keep their licence');
 for (const [, href] of indexHtml.matchAll(/(?:href|src)="((?!https?:|mailto:|#)[^"?]+)/g)) {
   assert.ok(fs.existsSync(path.join(ROOT, href)), `index.html references missing file ${href}`);
 }
+for (const [, id] of indexHtml.matchAll(/href="#([^"]+)"/g)) assert.ok(indexHtml.includes(`id="${id}"`), `index.html links to #${id}, which it does not have`);
+const page = indexHtml.split('</head>')[1];
+assert.ok(/<h2\b/.test(page), 'the page uses semantic section headings');
+assert.ok(!/<img\b/.test(page), 'the home page is set in type alone');
+assert.ok(!/rakia|kosmickrisp|phonecode|byala/i.test(indexHtml), 'retired and unpublished things stay off the page');
+assert.ok(!indexHtml.includes('stage.js'), 'index.html must not load the retired WebGL stage');
 
+assert.ok(indexHtml.includes('https://github.com/dttdrv/mullion'), 'index.html must link Mullion');
 assert.ok(indexHtml.includes('https://github.com/dttdrv/epigenesis'), 'index.html must link the Epigenesis repository');
-assert.ok(indexHtml.includes('Two of my own predictors failed their tests'), 'index.html must own up to the Epigenesis predictors that failed');
-assert.ok(!/artificial intelligence|digital brain|AGI/i.test(indexHtml.split('</head>')[1]), 'the page must not pitch Epigenesis as building an intelligence');
+assert.ok(!/artificial intelligence|digital brain|AGI/i.test(page), 'the page must not pitch Epigenesis as building an intelligence');
 assert.ok(indexHtml.includes('https://misul.org/Interlace'), 'index.html must link Interlace report at misul.org/Interlace');
 assert.ok(indexHtml.includes('https://misul.org/monodratic/'), 'index.html must link the Monodratic report');
 assert.ok(indexHtml.includes('https://github.com/MisulOrg/Laplace'), 'index.html must link Laplace');
 assert.ok(!indexHtml.includes('Misul-Computing'), 'index.html must not use the retired Misul-Computing GitHub org');
 assert.ok(!indexHtml.includes('misul.org/agent'), 'index.html must not link misul.org/agent');
-assert.ok(indexHtml.includes('Vulkan ray tracing on macOS'), 'index.html must name the MoltenVK ray tracing port');
-for (const pr of [2771, 2776, 2788, 2790, 2819, 2820, 2837, 2842, 2843]) {
-  assert.ok(indexHtml.includes(`https://github.com/KhronosGroup/MoltenVK/pull/${pr}`), `index.html must link MoltenVK pull request ${pr}`);
-}
-assert.ok(!indexHtml.includes('href="https://github.com/KhronosGroup/MoltenVK"'), 'index.html must not link the MoltenVK repo itself');
-assert.ok(indexHtml.includes('I contribute to Khronos MoltenVK'), 'index.html must name Khronos MoltenVK as contributor work');
-assert.ok(indexHtml.includes('Four of my patches are merged'), 'index.html must state how many MoltenVK patches are merged');
+assert.ok(indexHtml.includes('MoltenVK and SPIRV-Cross'), 'index.html must name Khronos contributions');
 assert.ok(!indexHtml.includes('LaplaceKV'), 'index.html must not present retired LaplaceKV as current');
-assert.ok(!indexHtml.includes('SIMD kernels'), 'index.html must not describe current Laplace as a SIMD kernel engine');
-assert.ok(indexHtml.includes('inference engine for Apple Silicon'), 'index.html must describe Laplace as an inference engine');
 
-for (const product of ['phonecode.html', 'optisys.html']) {
-  for (const [, src] of fs.readFileSync(path.join(ROOT, product), 'utf8').matchAll(/src="((?!https?:)[^"?]+)/g)) {
-    assert.ok(fs.existsSync(path.join(ROOT, src)), `${product} references missing file ${src}`);
-  }
-}
 // what a shared link shows: the name alone, and its picture
 assert.match(indexHtml, /<title>Deyan Todorov<\/title>/, 'the page title must be the name alone');
 assert.match(indexHtml, /og:title" content="Deyan Todorov"/, 'the shared title must be the name alone');
 for (const [, image] of indexHtml.matchAll(/(?:og:image|twitter:image)" content="https:\/\/dttdrv\.xyz\/([^"]+)"/g)) {
   assert.ok(fs.existsSync(path.join(ROOT, image)), `preview image ${image} must exist`);
 }
-// pages the home page links to are built from the same parts, so the name can carry across
-for (const [, href] of indexHtml.matchAll(/href="((?!https?:|mailto:|#)[^"]+\.html)"/g)) {
-  const target = fs.readFileSync(path.join(ROOT, href), 'utf8');
-  assert.ok(target.includes('home/home.css') && target.includes('<header class="top">') && target.includes('<h1 class="name">'), `${href} must share the site's layout`);
-  assert.ok(target.includes('href="index.html"'), `${href} must link back home`);
-}
-assert.ok(indexHtml.indexOf('about.statement') < indexHtml.indexOf('id="epigenesis"'), 'the statement must come straight after the name');
-assert.ok(indexHtml.lastIndexOf('mailto:deyan@misul.org') > indexHtml.indexOf('id="contact"'), 'contact links must close the page');
+assert.ok(indexHtml.lastIndexOf('mailto:deyan.todorov21@gmail.com') > indexHtml.indexOf('id="contact"'), 'the address must close the page');
 
 console.log('✔ HTML & Schema.org JSON-LD graph validation passed.');

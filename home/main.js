@@ -1,5 +1,5 @@
-import { STRINGS } from './strings.js?v=6abe9ecbe3';
-import { mountWordmark } from './wordmark.js?v=6abe9ecbe3';
+import { STRINGS } from './strings.js?v=66eab38f8e';
+import { mountWordmark } from './wordmark.js?v=66eab38f8e';
 
 document.documentElement.classList.remove('no-js');
 document.documentElement.classList.add('js');

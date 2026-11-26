@@ -30,7 +30,10 @@ export function mountWordmark(canvas, getLang) {
   let fromMask = new Uint8Array(0);
   let toMask = new Uint8Array(0);
 
-  let startTime = 0;
+  let initialized = false;
+  let lastWidth = 0;
+  let startTime = null;
+  let activeProfile = { colSpan: 520, rowSpan: 180, dur: 360 };
   let rafId = 0;
   let timerId = 0;
 
@@ -107,6 +110,7 @@ export function mountWordmark(canvas, getLang) {
     const parent = canvas.parentElement;
     if (!parent) return;
     width = Math.max(260, parent.getBoundingClientRect().width);
+    lastWidth = width;
     cols = Math.round(Math.max(68, Math.min(128, width / 9)));
     step = width / cols;
     const lineRows = Math.round(cols * 0.215);
@@ -128,16 +132,17 @@ export function mountWordmark(canvas, getLang) {
   }
 
   function drawFrame(now) {
+    if (startTime === null) startTime = now;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = darkQuery.matches ? '#ffffff' : '#000000';
 
     const elapsed = reduced ? 9999 : now - startTime;
-    const dur = 240;
+    const { colSpan, rowSpan, dur } = activeProfile;
     let pending = false;
 
     for (let r = 0; r < rows; r++) {
       const cy = (r + 0.5) * step;
-      const rowDelay = (r / rows) * 110;
+      const rowDelay = (r / rows) * rowSpan;
       for (let c = 0; c < cols; c++) {
         const idx = r * cols + c;
         const a = fromMask[idx];
@@ -146,7 +151,7 @@ export function mountWordmark(canvas, getLang) {
 
         let scale = b;
         if (a !== b && !reduced) {
-          const delay = (c / cols) * 320 + rowDelay;
+          const delay = (c / cols) * colSpan + rowDelay;
           const t = Math.min(1, Math.max(0, (elapsed - delay) / dur));
           if (t < 1) pending = true;
           const eased = 1 - Math.pow(1 - t, 3);
@@ -165,11 +170,14 @@ export function mountWordmark(canvas, getLang) {
     }
   }
 
-  function runTransition(from, to) {
+  function runTransition(from, to, isIntro = false) {
     cancelAnimationFrame(rafId);
     fromMask = from;
     toMask = to;
-    startTime = reduced ? performance.now() - 9999 : performance.now();
+    activeProfile = isIntro
+      ? { colSpan: 520, rowSpan: 180, dur: 360 }
+      : { colSpan: 340, rowSpan: 120, dur: 260 };
+    startTime = reduced ? -9999 : null;
     rafId = requestAnimationFrame(drawFrame);
   }
 
@@ -181,7 +189,7 @@ export function mountWordmark(canvas, getLang) {
         const prev = mode === 0 ? maskName : maskHandle;
         mode = mode === 0 ? 1 : 0;
         const next = mode === 0 ? maskName : maskHandle;
-        runTransition(prev, next);
+        runTransition(prev, next, false);
       }
       scheduleCycle();
     }, mode === 0 ? 5200 : 3600);
@@ -189,16 +197,20 @@ export function mountWordmark(canvas, getLang) {
 
   function init(animate) {
     buildMasks();
+    initialized = true;
     const target = mode === 0 ? maskName : maskHandle;
     const empty = new Uint8Array(rows * cols);
-    runTransition(animate && !reduced ? empty : target, target);
+    runTransition(animate && !reduced ? empty : target, target, animate);
     scheduleCycle();
   }
 
   const ro = new ResizeObserver(() => {
+    if (!initialized) return;
+    const nextWidth = Math.max(260, canvas.parentElement.getBoundingClientRect().width);
+    if (Math.abs(nextWidth - lastWidth) < 1) return;
     buildMasks();
     const target = mode === 0 ? maskName : maskHandle;
-    runTransition(target, target);
+    runTransition(target, target, false);
   });
   ro.observe(canvas.parentElement);
   darkQuery.addEventListener('change', () => drawFrame(performance.now()));

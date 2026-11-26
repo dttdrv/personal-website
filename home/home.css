@@ -67,13 +67,13 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Subtle full-site startup reveal */
 @keyframes page-in {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.js .essay { animation: page-in 540ms var(--ease) 160ms both; }
-.js .work { animation: page-in 540ms var(--ease) 260ms both; }
-.js .colophon { animation: page-in 540ms var(--ease) 340ms both; }
+.essay { animation: page-in 650ms var(--ease) 240ms both; }
+.work { animation: page-in 650ms var(--ease) 360ms both; }
+.colophon { animation: page-in 650ms var(--ease) 460ms both; }
 
 /* Hero: pure canvas, dense dot-matrix DEYAN / TODOROV <-> DTTDRV */
 .hero-stage {
@@ -316,6 +316,6 @@ img { display: block; max-width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .essay, .js .work, .js .colophon { animation: none; }
+  .essay, .work, .colophon { animation: none; }
   * { transition: none !important; }
 }
